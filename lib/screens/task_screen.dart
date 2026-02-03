@@ -13,14 +13,17 @@ class TaskScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text("Tasks")),
-      body: ListView(
-        children: taskProvider.tasks
-            .map((t) => ListTile(
-                  title: Text(t.name),
-                  subtitle: Text("Project: ${t.project}"),
-                ))
-            .toList(),
-      ),
+      body: taskProvider.tasks.isEmpty
+          ? const Center(
+              child: Text("No tasks yet", style: TextStyle(color: Colors.grey)))
+          : ListView(
+              children: taskProvider.tasks
+                  .map((t) => ListTile(
+                        title: Text(t.name),
+                        subtitle: Text("Project: ${t.project}"),
+                      ))
+                  .toList(),
+            ),
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
         onPressed: () {

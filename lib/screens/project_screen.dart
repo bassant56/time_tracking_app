@@ -11,11 +11,15 @@ class ProjectScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text("Projects")),
-      body: ListView(
-        children: provider.projects
-            .map((p) => ListTile(title: Text(p.name)))
-            .toList(),
-      ),
+      body: provider.projects.isEmpty
+          ? const Center(
+              child:
+                  Text("No projects yet", style: TextStyle(color: Colors.grey)))
+          : ListView(
+              children: provider.projects
+                  .map((p) => ListTile(title: Text(p.name)))
+                  .toList(),
+            ),
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
         onPressed: () {

@@ -5,7 +5,7 @@ import 'task_screen.dart';
 import '../widgets/entry_tile.dart';
 import '../widgets/empty_state.dart';
 import '../providers/time_entry_provider.dart';
-import 'add_entry_screen.dart'; // تأكد من استيراد AddEntryScreen
+import 'add_entry_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,8 +15,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  bool showProjects = false;
-
   @override
   Widget build(BuildContext context) {
     final timeEntryProvider = Provider.of<TimeEntryProvider>(context);
@@ -25,19 +23,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Time Tracker"),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.list),
-            onPressed: () => setState(() {
-              showProjects = !showProjects;
-            }),
-          ),
-        ],
       ),
       body: entries.isEmpty
-          ? EmptyState(showProjects
-              ? "No tracked time for projects"
-              : "No time entries yet")
+          ? const EmptyState("No time entries yet")
           : ListView(
               children: entries
                   .map((entry) => EntryTile(

@@ -19,18 +19,9 @@ void main() async {
   Hive.registerAdapter(TaskAdapter());
   Hive.registerAdapter(TimeEntryAdapter());
 
-  // فتح الصناديق
   await Hive.openBox<Project>('projects');
   await Hive.openBox<Task>('tasks');
   await Hive.openBox<TimeEntry>('entries');
-
-  // إضافة مشاريع افتراضية لو الصندوق فاضي
-  final projectBox = Hive.box<Project>('projects');
-  if (projectBox.isEmpty) {
-    projectBox.add(Project("Project A"));
-    projectBox.add(Project("Project B"));
-    projectBox.add(Project("Project C"));
-  }
 
   runApp(const MyApp());
 }
